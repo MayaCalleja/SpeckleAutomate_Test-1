@@ -15,20 +15,19 @@ public class AutomateFunction
 
     Console.WriteLine("Received version: " + commitObject);
 
-    var count = commitObject
-      .Flatten()
-      .Count(b => b.speckle_type == functionInputs.SpeckleTypeToCount);
+   var objects = commitObject.Flatten();
 
-    Console.WriteLine($"Counted {count} objects");
+int count = 0;
 
-    if (count < functionInputs.SpeckleTypeTargetCount)
-    {
-      automationContext.MarkRunFailed(
-        $"Counted {count} objects where {functionInputs.SpeckleTypeTargetCount} were expected"
-      );
-      return;
-    }
+foreach (var obj in objects)
+{
+    count++;
 
-    automationContext.MarkRunSuccess($"Counted {count} objects");
-  }
+    Console.WriteLine("--------------------------------");
+    Console.WriteLine($"Type: {obj.speckle_type}");
+    Console.WriteLine(obj.ToString());
 }
+
+automationContext.MarkRunSuccess(
+    $"Found {count} objects in model"
+);
